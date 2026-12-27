@@ -19,27 +19,39 @@ function App() {
       localStorage.setItem('token', data.token)
       setMessage('Hoş geldin ' + data.name)
     } else {
-      setMessage(data.error)
+        setMessage(Object.values(data).join(', '))
     }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>cotak</h1>
-      <input
-        placeholder="Kullanıcı adı"
-        value={username}
-        onChange={(event) => setUsername(event.target.value)}
-      />
-      <input
-        type="password"
-        placeholder="Şifre"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-      />
-      <button type="submit">Giriş yap</button>
-      <p>{message}</p>
-    </form>
+    <div className="container mt-5">
+      <div className="card mx-auto" style={{ maxWidth: 400 }}>
+        <div className="card-body">
+          <h1 className="h3 text-center mb-4">cotak</h1>
+
+          <form onSubmit={handleSubmit}>
+            <input
+              className="form-control mb-3"
+              placeholder="Kullanıcı adı"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+            />
+            <input
+              className="form-control mb-3"
+              type="password"
+              placeholder="Şifre"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+            <button className="btn btn-success w-100" type="submit">
+              Giriş yap
+            </button>
+          </form>
+
+          {message && <div className="alert alert-info mt-3 mb-0">{message}</div>}
+        </div>
+      </div>
+    </div>
   )
 }
 
