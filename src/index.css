@@ -1,0 +1,236 @@
+/* Çotak Manav teması: renkleri değiştirmek için bu bölüm yeterli */
+:root {
+  --yaprak: #1e6b3f;
+  --yaprak-koyu: #154d2d;
+  --domates: #d9432f;
+  --domates-koyu: #b5311f;
+  --limon: #f7c93c;
+  --patlican: #3a2030;
+  --zemin: #f3f7ec;
+  --cizgi: #d9e3cf;
+
+  /* Bootstrap'in kendi ayarları */
+  --bs-body-font-family: 'Figtree Variable', system-ui, sans-serif;
+  --bs-body-color: var(--patlican);
+  --bs-secondary-color: #6a5a64;
+  --bs-border-color: var(--cizgi);
+  --bs-border-radius: 0.6rem;
+}
+
+body {
+  background: var(--zemin);
+}
+
+h1,
+h2,
+.navbar-brand {
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* Düğmeler ve kutular */
+.btn {
+  font-weight: 600;
+}
+
+.btn-success {
+  --bs-btn-bg: var(--yaprak);
+  --bs-btn-border-color: var(--yaprak);
+  --bs-btn-hover-bg: var(--yaprak-koyu);
+  --bs-btn-hover-border-color: var(--yaprak-koyu);
+  --bs-btn-active-bg: var(--yaprak-koyu);
+  --bs-btn-disabled-bg: var(--yaprak);
+  --bs-btn-disabled-border-color: var(--yaprak);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--domates-koyu);
+  --bs-btn-border-color: var(--domates);
+  --bs-btn-hover-bg: var(--domates-koyu);
+  --bs-btn-hover-border-color: var(--domates-koyu);
+}
+
+.form-label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.form-control:focus {
+  border-color: var(--yaprak);
+  box-shadow: 0 0 0 0.2rem rgb(30 107 63 / 20%);
+}
+
+/* Kırmızı-beyaz tente: her sayfanın üstündeki imza */
+.tente {
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 22'%3E%3Cpath d='M0 0h36v11a18 11 0 0 1-36 0z' fill='%23d9432f'/%3E%3Cpath d='M36 0h36v11a18 11 0 0 1-36 0z' fill='%23fffaf0'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 72px 22px;
+  filter: drop-shadow(0 2px 2px rgb(58 32 48 / 18%));
+}
+
+/* Üst bar */
+.ust-bar {
+  background: var(--yaprak);
+}
+
+.ust-bar .navbar-brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.ust-bar .nav-link {
+  --bs-nav-link-color: #dcebdc;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+
+.ust-bar .nav-link.active {
+  color: #fff;
+  border-bottom-color: var(--limon);
+}
+
+/* Giriş ekranı: solda form, sağda tezgâh */
+.giris {
+  display: grid;
+  grid-template-columns: minmax(400px, 5fr) 6fr;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.giris-form {
+  width: min(100% - 3rem, 380px);
+  margin: auto;
+  padding: 2rem 0;
+}
+
+.giris-form h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.giris-resim {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  position: sticky;
+  top: 0;
+}
+
+/* Ana menü */
+.menu-kart {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.4rem;
+  border-radius: 1rem;
+  background: var(--limon);
+  color: var(--patlican);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.menu-kart:hover {
+  transform: translateY(-3px);
+}
+
+.menu-kart:focus-visible {
+  outline: 3px solid var(--yaprak);
+  outline-offset: 3px;
+}
+
+.menu-kart svg {
+  flex: none;
+  width: 60px;
+  height: 60px;
+}
+
+.menu-resim {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* Tablo */
+.liste {
+  background: #fff;
+  border: 1px solid var(--cizgi);
+  border-radius: 1rem;
+}
+
+.liste .table {
+  --bs-table-hover-bg: #fdf6dc;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.liste th {
+  background: #e6efdb;
+  font-weight: 600;
+}
+
+.liste th,
+.liste td {
+  padding: 0.8rem 1.1rem;
+}
+
+.liste tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rozet {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #dcefd3;
+  color: var(--yaprak-koyu);
+}
+
+.rozet-pasif {
+  background: #ece6ea;
+  color: #6a5a64;
+}
+
+/* Açılır pencere */
+.modal-content {
+  border: 0;
+  border-top: 8px solid var(--limon);
+  border-radius: 1rem;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: var(--patlican);
+}
+
+/* Telefon */
+@media (max-width: 767px) {
+  .giris {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px 1fr;
+  }
+
+  .giris-resim {
+    grid-row: 1;
+    height: 220px;
+    position: static;
+    object-position: 50% 78%;
+  }
+
+  .menu-resim {
+    height: 170px;
+  }
+
+  /* Menü bağlantıları ikinci satıra iner, çıkış düğmesi üstte kalır */
+  .ust-bar .navbar-nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-kart {
+    transition: none;
+  }
+}

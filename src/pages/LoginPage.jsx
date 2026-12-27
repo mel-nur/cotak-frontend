@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import logo from '../assets/logo.svg'
+import manav from '../assets/manav.svg'
 import { login } from '../services/authService.js'
 
 function LoginPage({ onLogin }) {
@@ -17,38 +19,52 @@ function LoginPage({ onLogin }) {
     }
   }
 
+  return (
+    <main className="giris">
+      <div className="giris-form">
+        <img src={logo} alt="" width="64" height="64" className="mb-3" />
+        <h1>Çotak Manav</h1>
+        <p className="text-secondary mb-4">Firma ve sipariş takibi için giriş yapın.</p>
 
-    return (
-    <div className="container mt-5">
-      <div className="card mx-auto" style={{ maxWidth: 400 }}>
-        <div className="card-body">
-          <h1 className="h3 text-center mb-4">cotak</h1>
+        <form onSubmit={handleSubmit}>
+          <label className="form-label" htmlFor="username">
+            Kullanıcı adı
+          </label>
+          <input
+            id="username"
+            className="form-control form-control-lg mb-3"
+            autoComplete="username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+          />
 
-          <form onSubmit={handleSubmit}>
-            <input
-              className="form-control mb-3"
-              placeholder="Kullanıcı adı"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-            />
-            <input
-              className="form-control mb-3"
-              type="password"
-              placeholder="Şifre"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-            <button className="btn btn-success w-100" type="submit">
-              Giriş yap
-            </button>
-          </form>
+          <label className="form-label" htmlFor="password">
+            Şifre
+          </label>
+          <input
+            id="password"
+            className="form-control form-control-lg mb-4"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
 
-          {message && <div className="alert alert-info mt-3 mb-0">{message}</div>}
-        </div>
+          {message && (
+            <div className="alert alert-danger" role="alert">
+              {message}
+            </div>
+          )}
+
+          <button className="btn btn-success btn-lg w-100" type="submit">
+            Giriş yap
+          </button>
+        </form>
       </div>
-    </div>
+
+      <img src={manav} alt="" className="giris-resim" />
+    </main>
   )
 }
 
 export default LoginPage
-

@@ -1,19 +1,31 @@
 import { Link } from 'react-router'
+import kasalar from '../assets/kasalar.svg'
 
 function HomePage() {
   return (
-    <div className="container mt-4">
-      <h1 className="h3 mb-3">Ana Menü</h1>
+    <main className="container pb-5">
+      <img src={kasalar} alt="" className="menu-resim mb-4" />
+
+      <h1 className="h2 mb-1">Ana Menü</h1>
+      <p className="text-secondary mb-4">Açmak istediğin bölümü seç.</p>
 
       <div className="row g-3">
-        <div className="col-md-4">
-          <Link className="card card-body text-decoration-none" to="/companies">
-            <h2 className="h5">Firmalar</h2>
-            <p className="mb-0 text-secondary">Müşteri firmaları gör ve yönet</p>
+        <div className="col-md-6 col-lg-4">
+          <Link className="menu-kart" to="/companies">
+            <svg viewBox="0 0 60 60" aria-hidden="true">
+              <path d="M8 26h44v28H8z" fill="#fffaf0" />
+              <path d="M14 34h14v11H14zM34 34h12v20H34z" fill="#1e6b3f" />
+              <path d="M4 8h13v16a6.5 6 0 0 1-13 0zM30 8h13v16a6.5 6 0 0 1-13 0z" fill="#d9432f" />
+              <path d="M17 8h13v16a6.5 6 0 0 1-13 0zM43 8h13v16a6.5 6 0 0 1-13 0z" fill="#fffaf0" />
+            </svg>
+            <span>
+              <strong className="d-block fs-4">Firmalar</strong>
+              Müşteri firmaları gör ve yönet
+            </span>
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   )
 }
 
