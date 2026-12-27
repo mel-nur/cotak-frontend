@@ -1,0 +1,54 @@
+import { useState } from 'react'
+import { login } from '../services/authService.js'
+
+function LoginPage({ onLogin }) {
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [message, setMessage] = useState('')
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+
+    try {
+      const data = await login(username, password)
+      onLogin(data.token)
+    } catch (error) {
+      setMessage(error.message)
+    }
+  }
+
+
+    return (
+    <div className="container mt-5">
+      <div className="card mx-auto" style={{ maxWidth: 400 }}>
+        <div className="card-body">
+          <h1 className="h3 text-center mb-4">cotak</h1>
+
+          <form onSubmit={handleSubmit}>
+            <input
+              className="form-control mb-3"
+              placeholder="Kullanıcı adı"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+            />
+            <input
+              className="form-control mb-3"
+              type="password"
+              placeholder="Şifre"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+            <button className="btn btn-success w-100" type="submit">
+              Giriş yap
+            </button>
+          </form>
+
+          {message && <div className="alert alert-info mt-3 mb-0">{message}</div>}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default LoginPage
+

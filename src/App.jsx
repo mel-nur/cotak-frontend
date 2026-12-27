@@ -1,57 +1,37 @@
 import { useState } from 'react'
+import { Route, Routes, useNavigate } from 'react-router'
+import Navbar from './components/Navbar.jsx'
+import CompanyListPage from './pages/CompanyListPage.jsx'
+import HomePage from './pages/HomePage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
 
 function App() {
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [message, setMessage] = useState('')
+  const [token, setToken] = useState(localStorage.getItem('token'))
+  const navigate = useNavigate()
 
-  async function handleSubmit(event) {
-    event.preventDefault()
+  function handleLogin(newToken) {
+    localStorage.setItem('token', newToken)
+    setToken(newToken)
+    navigate('/')
+  }
 
-    const response = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password }),
-    })
-    const data = await response.json()
+  function handleLogout() {
+    localStorage.removeItem('token')
+    setToken(null)
+  }
 
-    if (response.ok) {
-      localStorage.setItem('token', data.token)
-      setMessage('Hoş geldin ' + data.name)
-    } else {
-        setMessage(Object.values(data).join(', '))
-    }
+  if (!token) {
+    return <LoginPage onLogin={handleLogin} />
   }
 
   return (
-    <div className="container mt-5">
-      <div className="card mx-auto" style={{ maxWidth: 400 }}>
-        <div className="card-body">
-          <h1 className="h3 text-center mb-4">cotak</h1>
-
-          <form onSubmit={handleSubmit}>
-            <input
-              className="form-control mb-3"
-              placeholder="Kullanıcı adı"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-            />
-            <input
-              className="form-control mb-3"
-              type="password"
-              placeholder="Şifre"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-            <button className="btn btn-success w-100" type="submit">
-              Giriş yap
-            </button>
-          </form>
-
-          {message && <div className="alert alert-info mt-3 mb-0">{message}</div>}
-        </div>
-      </div>
-    </div>
+    <>
+      <Navbar onLogout={handleLogout} />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/companies" element={<CompanyListPage token={token} />} />
+      </Routes>
+    </>
   )
 }
 
