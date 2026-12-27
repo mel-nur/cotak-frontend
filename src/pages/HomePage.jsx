@@ -24,6 +24,21 @@ function HomePage() {
             </span>
           </Link>
         </div>
+
+        <div className="col-md-6 col-lg-4">
+          <Link className="menu-kart" to="/products">
+            <svg viewBox="0 0 60 60" aria-hidden="true">
+              <circle cx="17" cy="24" r="11" fill="#d9432f" />
+              <circle cx="43" cy="24" r="11" fill="#d9432f" />
+              <circle cx="30" cy="20" r="12" fill="#1e6b3f" />
+              <path d="M4 30h52v11H4zM4 44h52v11H4z" fill="#fffaf0" />
+            </svg>
+            <span>
+              <strong className="d-block fs-4">Ürünler</strong>
+              Sattığın ürünleri gör ve yönet
+            </span>
+          </Link>
+        </div>
       </div>
     </main>
   )

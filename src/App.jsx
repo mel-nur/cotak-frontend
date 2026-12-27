@@ -4,6 +4,7 @@ import Navbar from './components/Navbar.jsx'
 import CompanyListPage from './pages/CompanyListPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
+import ProductListPage from './pages/ProductListPage.jsx'
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'))
@@ -30,6 +31,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/companies" element={<CompanyListPage token={token} />} />
+        <Route path="/products" element={<ProductListPage token={token} />} />
       </Routes>
     </>
   )
