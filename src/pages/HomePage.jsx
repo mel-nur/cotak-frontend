@@ -11,7 +11,7 @@ function HomePage() {
 
       <div className="row g-3">
         <div className="col-md-6 col-lg-4">
-          <Link className="menu-kart" to="/companies">
+          <Link className="menu-kart" to="/customers">
             <svg viewBox="0 0 60 60" aria-hidden="true">
               <path d="M8 26h44v28H8z" fill="#fffaf0" />
               <path d="M14 34h14v11H14zM34 34h12v20H34z" fill="#1e6b3f" />
@@ -19,8 +19,8 @@ function HomePage() {
               <path d="M17 8h13v16a6.5 6 0 0 1-13 0zM43 8h13v16a6.5 6 0 0 1-13 0z" fill="#fffaf0" />
             </svg>
             <span>
-              <strong className="d-block fs-4">Firmalar</strong>
-              Müşteri firmaları gör ve yönet
+              <strong className="d-block fs-4">Müşteriler</strong>
+              Müşterilerini gör ve yönet
             </span>
           </Link>
         </div>

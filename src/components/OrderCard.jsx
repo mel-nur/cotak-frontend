@@ -1,4 +1,4 @@
-// Tek bir sipariş: üstte firma, altında ürünleri ve kutucukları
+// Tek bir sipariş: üstte müşteri, altında ürünleri ve kutucukları
 function OrderCard({ order, onPick }) {
   // Tik atınca satırların yeri değişmesin diye ürünler alfabetik durur
   const items = [...order.items].sort((a, b) => a.productName.localeCompare(b.productName, 'tr'))
@@ -7,7 +7,7 @@ function OrderCard({ order, onPick }) {
   return (
     <section className="siparis">
       <div className="siparis-baslik">
-        <h2 className="h5 mb-0">{order.companyName}</h2>
+        <h2 className="h5 mb-0">{order.customerName}</h2>
         <span className={pickedCount === items.length ? 'rozet' : 'rozet rozet-pasif'}>
           {pickedCount}/{items.length} çekildi
         </span>

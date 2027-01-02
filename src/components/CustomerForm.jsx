@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { createCompany, updateCompany } from '../services/companyService.js'
+import { createCustomer, updateCustomer } from '../services/customerService.js'
 
-function CompanyForm({ token, company, onSaved }) {
-  const [name, setName] = useState(company?.name ?? '')
-  const [phone, setPhone] = useState(company?.phone ?? '')
-  const [address, setAddress] = useState(company?.address ?? '')
+function CustomerForm({ token, customer, onSaved }) {
+  const [name, setName] = useState(customer?.name ?? '')
+  const [phone, setPhone] = useState(customer?.phone ?? '')
+  const [address, setAddress] = useState(customer?.address ?? '')
   const [message, setMessage] = useState('')
 
   async function handleSubmit(event) {
@@ -12,10 +12,10 @@ function CompanyForm({ token, company, onSaved }) {
 
     try {
       const values = { name, phone, address }
-      const savedCompany = company
-        ? await updateCompany(token, company.id, values)
-        : await createCompany(token, values)
-      onSaved(savedCompany)
+      const savedCustomer = customer
+        ? await updateCustomer(token, customer.id, values)
+        : await createCustomer(token, values)
+      onSaved(savedCustomer)
     } catch (error) {
       setMessage(error.message)
     }
@@ -24,7 +24,7 @@ function CompanyForm({ token, company, onSaved }) {
   return (
     <form onSubmit={handleSubmit}>
       <label className="form-label" htmlFor="name">
-        Firma adı
+        Müşteri adı
       </label>
       <input
         id="name"
@@ -63,4 +63,4 @@ function CompanyForm({ token, company, onSaved }) {
   )
 }
 
-export default CompanyForm
+export default CustomerForm

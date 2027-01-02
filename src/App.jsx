@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Route, Routes, useNavigate } from 'react-router'
 import Navbar from './components/Navbar.jsx'
-import CompanyListPage from './pages/CompanyListPage.jsx'
+import CustomerListPage from './pages/CustomerListPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import OrderListPage from './pages/OrderListPage.jsx'
@@ -31,7 +31,7 @@ function App() {
       <Navbar onLogout={handleLogout} />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/companies" element={<CompanyListPage token={token} />} />
+        <Route path="/customers" element={<CustomerListPage token={token} />} />
         <Route path="/products" element={<ProductListPage token={token} />} />
         <Route path="/orders" element={<OrderListPage token={token} />} />
       </Routes>

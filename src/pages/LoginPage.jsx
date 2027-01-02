@@ -24,7 +24,7 @@ function LoginPage({ onLogin }) {
       <div className="giris-form">
         <img src={logo} alt="" width="64" height="64" className="mb-3" />
         <h1>Çotak Manav</h1>
-        <p className="text-secondary mb-4">Firma ve sipariş takibi için giriş yapın.</p>
+        <p className="text-secondary mb-4">Müşteri ve sipariş takibi için giriş yapın.</p>
 
         <form onSubmit={handleSubmit}>
           <label className="form-label" htmlFor="username">

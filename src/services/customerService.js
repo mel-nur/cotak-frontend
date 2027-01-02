@@ -1,5 +1,5 @@
-export async function getCompanies(token) {
-    const response = await fetch('/api/companies', {
+export async function getCustomers(token) {
+    const response = await fetch('/api/customers', {
         headers: {Authorization: 'Bearer ' + token },
   })
   const data = await response.json()
@@ -9,14 +9,14 @@ export async function getCompanies(token) {
   return data
 }
 
-export async function createCompany(token, company) {
-  const response = await fetch('/api/companies', {
+export async function createCustomer(token, customer) {
+  const response = await fetch('/api/customers', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: 'Bearer ' + token,
     },
-    body: JSON.stringify(company),
+    body: JSON.stringify(customer),
   })
   const data = await response.json()
 
@@ -27,14 +27,14 @@ export async function createCompany(token, company) {
   return data
 }
 
-export async function updateCompany(token, id, company) {
-  const response = await fetch('/api/companies/' + id, {
+export async function updateCustomer(token, id, customer) {
+  const response = await fetch('/api/customers/' + id, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
       Authorization: 'Bearer ' + token,
     },
-    body: JSON.stringify(company),
+    body: JSON.stringify(customer),
   })
   const data = await response.json()
 
@@ -45,8 +45,8 @@ export async function updateCompany(token, id, company) {
   return data
 }
 
-export async function deleteCompany(token, id) {
-  const response = await fetch('/api/companies/' + id, {
+export async function deleteCustomer(token, id) {
+  const response = await fetch('/api/customers/' + id, {
     method: 'DELETE',
     headers: { Authorization: 'Bearer ' + token },
   })

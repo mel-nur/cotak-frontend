@@ -1,31 +1,31 @@
 import { useEffect, useState } from 'react'
-import { getCompanies } from '../services/companyService.js'
+import { getCustomers } from '../services/customerService.js'
 import { createOrder } from '../services/orderService.js'
 import { getProducts } from '../services/productService.js'
 
-// Formdaki boş bir satır. Firmalar kasayla sipariş verdiği için birim kasa ile başlar
+// Formdaki boş bir satır. Müşteriler kasayla sipariş verdiği için birim kasa ile başlar
 const emptyItem = { productId: '', quantity: '', unit: 'CRATE' }
 
 function OrderForm({ token, onSaved }) {
   // Seçim kutularını dolduran listeler
-  const [companies, setCompanies] = useState([])
+  const [customers, setCustomers] = useState([])
   const [products, setProducts] = useState([])
 
   // Formda doldurulan bilgiler
-  const [companyId, setCompanyId] = useState('')
+  const [customerId, setCustomerId] = useState('')
   const [deliveryDate, setDeliveryDate] = useState('')
   const [items, setItems] = useState([emptyItem])
 
   const [message, setMessage] = useState('')
   const [saving, setSaving] = useState(false)
 
-  // Form açılınca aktif firmaları ve ürünleri getirir
+  // Form açılınca aktif müşterileri ve ürünleri getirir
   useEffect(() => {
     async function loadChoices() {
       try {
-        const companyData = await getCompanies(token)
+        const customerData = await getCustomers(token)
         const productData = await getProducts(token)
-        setCompanies(companyData.filter((company) => company.isActive))
+        setCustomers(customerData.filter((customer) => customer.isActive))
         setProducts(productData.filter((product) => product.isActive))
       } catch (error) {
         setMessage(error.message)
@@ -56,7 +56,7 @@ function OrderForm({ token, onSaved }) {
     setSaving(true)
 
     try {
-      const savedOrder = await createOrder(token, { companyId, deliveryDate, items })
+      const savedOrder = await createOrder(token, { customerId, deliveryDate, items })
       onSaved(savedOrder)
     } catch (error) {
       setMessage(error.message)
@@ -66,20 +66,20 @@ function OrderForm({ token, onSaved }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <label className="form-label" htmlFor="company">
-        Firma
+      <label className="form-label" htmlFor="customer">
+        Müşteri
       </label>
       <select
-        id="company"
+        id="customer"
         className="form-select mb-3"
         required
-        value={companyId}
-        onChange={(event) => setCompanyId(event.target.value)}
+        value={customerId}
+        onChange={(event) => setCustomerId(event.target.value)}
       >
-        <option value="">Firma seç</option>
-        {companies.map((company) => (
-          <option key={company.id} value={company.id}>
-            {company.name}
+        <option value="">Müşteri seç</option>
+        {customers.map((customer) => (
+          <option key={customer.id} value={customer.id}>
+            {customer.name}
           </option>
         ))}
       </select>

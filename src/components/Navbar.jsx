@@ -15,8 +15,8 @@ function Navbar({ onLogout }) {
             <NavLink className="nav-link" to="/" end>
               Ana Menü
             </NavLink>
-            <NavLink className="nav-link" to="/companies">
-              Firmalar
+            <NavLink className="nav-link" to="/customers">
+              Müşteriler
             </NavLink>
             <NavLink className="nav-link" to="/products">
               Ürünler

@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react'
-import CompanyForm from '../components/CompanyForm.jsx'
+import CustomerForm from '../components/CustomerForm.jsx'
 import Modal from '../components/Modal.jsx'
-import { deleteCompany, getCompanies } from '../services/companyService.js'
+import { deleteCustomer, getCustomers } from '../services/customerService.js'
 
-function CompanyListPage({ token }) {
-  const [companies, setCompanies] = useState([])
+function CustomerListPage({ token }) {
+  const [customers, setCustomers] = useState([])
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
-  const [selectedCompany, setSelectedCompany] = useState(null)
+  const [selectedCustomer, setSelectedCustomer] = useState(null)
 
   useEffect(() => {
-    async function loadCompanies() {
+    async function loadCustomers() {
       try {
-        const data = await getCompanies(token)
-        setCompanies(data)
+        const data = await getCustomers(token)
+        setCustomers(data)
       } catch (error) {
         setMessage(error.message)
       } finally {
@@ -22,31 +22,31 @@ function CompanyListPage({ token }) {
       }
     }
 
-    loadCompanies()
+    loadCustomers()
   }, [token])
 
-  function openForm(company) {
-    setSelectedCompany(company)
+  function openForm(customer) {
+    setSelectedCustomer(customer)
     setShowForm(true)
   }
 
-  function handleSaved(savedCompany) {
-    if (selectedCompany) {
-      setCompanies(companies.map((c) => (c.id === savedCompany.id ? savedCompany : c)))
+  function handleSaved(savedCustomer) {
+    if (selectedCustomer) {
+      setCustomers(customers.map((c) => (c.id === savedCustomer.id ? savedCustomer : c)))
     } else {
-      setCompanies([...companies, savedCompany])
+      setCustomers([...customers, savedCustomer])
     }
     setShowForm(false)
   }
 
-  async function handleDelete(company) {
-    if (!window.confirm(company.name + ' silinsin mi?')) {
+  async function handleDelete(customer) {
+    if (!window.confirm(customer.name + ' silinsin mi?')) {
       return
     }
 
     try {
-      await deleteCompany(token, company.id)
-      setCompanies(companies.map((c) => (c.id === company.id ? { ...c, isActive: false } : c)))
+      await deleteCustomer(token, customer.id)
+      setCustomers(customers.map((c) => (c.id === customer.id ? { ...c, isActive: false } : c)))
     } catch (error) {
       setMessage(error.message)
     }
@@ -55,15 +55,15 @@ function CompanyListPage({ token }) {
   return (
     <main className="container pb-5">
       <div className="d-flex justify-content-between align-items-center mb-3">
-        <h1 className="h2 mb-0">Firmalar</h1>
+        <h1 className="h2 mb-0">Müşteriler</h1>
         <button className="btn btn-success" onClick={() => openForm(null)}>
-          Yeni firma
+          Yeni müşteri
         </button>
       </div>
 
       {showForm && (
-        <Modal title={selectedCompany ? 'Firmayı düzenle' : 'Yeni firma'} onClose={() => setShowForm(false)}>
-          <CompanyForm token={token} company={selectedCompany} onSaved={handleSaved} />
+        <Modal title={selectedCustomer ? 'Müşteriyi düzenle' : 'Yeni müşteri'} onClose={() => setShowForm(false)}>
+          <CustomerForm token={token} customer={selectedCustomer} onSaved={handleSaved} />
         </Modal>
       )}
 
@@ -81,27 +81,27 @@ function CompanyListPage({ token }) {
             </tr>
           </thead>
           <tbody>
-            {companies.map((company) => (
-              <tr key={company.id}>
-                <td className="fw-semibold">{company.name}</td>
-                <td className="text-nowrap">{company.phone}</td>
-                <td>{company.address}</td>
+            {customers.map((customer) => (
+              <tr key={customer.id}>
+                <td className="fw-semibold">{customer.name}</td>
+                <td className="text-nowrap">{customer.phone}</td>
+                <td>{customer.address}</td>
                 <td>
-                  <span className={company.isActive ? 'rozet' : 'rozet rozet-pasif'}>
-                    {company.isActive ? 'Aktif' : 'Pasif'}
+                  <span className={customer.isActive ? 'rozet' : 'rozet rozet-pasif'}>
+                    {customer.isActive ? 'Aktif' : 'Pasif'}
                   </span>
                 </td>
                 <td className="text-end text-nowrap">
                   <button
                     className="btn btn-outline-secondary btn-sm me-2"
-                    onClick={() => openForm(company)}
+                    onClick={() => openForm(customer)}
                   >
                     Düzenle
                   </button>
-                  {company.isActive && (
+                  {customer.isActive && (
                     <button
                       className="btn btn-outline-danger btn-sm"
-                      onClick={() => handleDelete(company)}
+                      onClick={() => handleDelete(customer)}
                     >
                       Sil
                     </button>
@@ -112,9 +112,9 @@ function CompanyListPage({ token }) {
           </tbody>
         </table>
 
-        {!loading && !message && companies.length === 0 && (
+        {!loading && !message && customers.length === 0 && (
           <p className="text-secondary text-center m-0 p-4">
-            Henüz firma yok. "Yeni firma" ile ilk firmanı ekle.
+            Henüz müşteri yok. "Yeni müşteri" ile ilk müşterini ekle.
           </p>
         )}
       </div>
@@ -122,4 +122,4 @@ function CompanyListPage({ token }) {
   )
 }
 
-export default CompanyListPage
+export default CustomerListPage

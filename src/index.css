@@ -193,7 +193,7 @@ h2,
   color: #6a5a64;
 }
 
-/* Siparişler: gün düğmeleri ve firma kartları */
+/* Siparişler: gün düğmeleri ve müşteri kartları */
 .gunler {
   display: flex;
   gap: 0.5rem;
