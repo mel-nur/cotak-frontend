@@ -13,7 +13,7 @@ function LoginPage({ onLogin }) {
 
     try {
       const data = await login(username, password)
-      onLogin(data.token)
+      onLogin(data)
     } catch (error) {
       setMessage(error.message)
     }
