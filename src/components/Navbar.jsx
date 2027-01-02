@@ -21,6 +21,9 @@ function Navbar({ onLogout }) {
             <NavLink className="nav-link" to="/products">
               Ürünler
             </NavLink>
+            <NavLink className="nav-link" to="/orders">
+              Siparişler
+            </NavLink>
           </div>
 
           <button className="btn btn-outline-light btn-sm" onClick={onLogout}>

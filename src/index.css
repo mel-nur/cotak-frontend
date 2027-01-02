@@ -193,6 +193,73 @@ h2,
   color: #6a5a64;
 }
 
+/* Siparişler: gün düğmeleri ve firma kartları */
+.gunler {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  overflow-x: auto;
+}
+
+.gunler .btn {
+  flex: none;
+}
+
+.siparis {
+  max-width: 640px;
+  margin-bottom: 1rem;
+  background: #fff;
+  border: 1px solid var(--cizgi);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.siparis-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  background: #e6efdb;
+}
+
+.kalem {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem;
+  border-top: 1px solid var(--cizgi);
+  cursor: pointer;
+}
+
+.kalem .form-check-input {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  border: 2px solid #7f8f76;
+}
+
+.kalem .form-check-input:checked {
+  background-color: var(--yaprak);
+  border-color: var(--yaprak);
+}
+
+.kalem-ad {
+  flex: 1;
+  font-weight: 600;
+}
+
+.kalem-cekildi {
+  color: #6a5a64;
+  background: #f6faf1;
+}
+
+.kalem-cekildi .kalem-ad {
+  text-decoration: line-through;
+}
+
 /* Açılır pencere */
 .modal-content {
   border: 0;

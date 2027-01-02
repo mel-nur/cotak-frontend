@@ -39,6 +39,20 @@ function HomePage() {
             </span>
           </Link>
         </div>
+
+        <div className="col-md-6 col-lg-4">
+          <Link className="menu-kart" to="/orders">
+            <svg viewBox="0 0 60 60" aria-hidden="true">
+              <path d="M12 4h36v52l-6-5-6 5-6-5-6 5-6-5-6 5z" fill="#fffaf0" />
+              <path d="M19 14h22v5H19z" fill="#d9432f" />
+              <path d="M19 25h22v4H19zM19 34h15v4H19z" fill="#1e6b3f" />
+            </svg>
+            <span>
+              <strong className="d-block fs-4">Siparişler</strong>
+              Gelen siparişleri gör ve yeni sipariş gir
+            </span>
+          </Link>
+        </div>
       </div>
     </main>
   )
